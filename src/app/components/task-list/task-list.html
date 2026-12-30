@@ -1,0 +1,21 @@
+<section class="card">
+    <h2>Mis tareas</h2>
+
+    @if (tasks$ | async; as tasks) {
+    @if (tasks.length === 0) {
+    <p>No hay tareas todavía.</p>
+    }
+
+    @for (task of tasks; track task.id) {
+    <div class="task">
+        <span [class.completed]="task.completed">
+            {{ task.title }}
+        </span>
+
+        <button type="button" (click)="toggleTask(task.id)">
+            {{ task.completed ? 'Pendiente' : 'Realizada' }}
+        </button>
+    </div>
+    }
+    }
+</section>

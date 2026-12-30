@@ -1,0 +1,9 @@
+<section class="card">
+    <h2>Nueva tarea</h2>
+
+    <form (ngSubmit)="addTask()">
+        <input type="text" name="taskTitle" [(ngModel)]="taskTitle" placeholder="Escribe una tarea" />
+
+        <button type="submit">Añadir</button>
+    </form>
+</section>
